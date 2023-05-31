@@ -71,6 +71,113 @@ WARNING: Erase the above disk(s) and continue? [y/N] y
 localhost:~# poweroff
 ```
 
+## Install Python on Alpine
+
+We will need python to support Ansible 
+
+1. Run a system update and upgrade
+```
+# apk update && apk upgrade --available 
+fetch http://download.nus.edu.sg/mirror/alpine/v3.17/main/x86_64/APKINDEX.tar.gz
+v3.17.2-300-g742ab8b6a3a [http://download.nus.edu.sg/mirror/alpine/v3.17/main]
+OK: 4999 distinct packages available
+(1/5) Upgrading alpine-conf (3.15.1-r0 -> 3.15.1-r1)
+(2/5) Upgrading libcrypto3 (3.0.8-r0 -> 3.0.8-r2)
+(3/5) Upgrading libssl3 (3.0.8-r0 -> 3.0.8-r2)
+(4/5) Upgrading linux-virt (5.15.103-r0 -> 5.15.104-r0)
+(5/5) Upgrading openssl (3.0.8-r0 -> 3.0.8-r2)
+Executing busybox-1.35.0-r29.trigger
+Executing kmod-30-r1.trigger
+Executing mkinitfs-3.7.0-r0.trigger
+==> initramfs: creating /boot/initramfs-virt
+Executing syslinux-6.04_pre1-r11.trigger
+/boot is device /dev/sda1
+OK: 64 MiB in 69 packages
+```
+
+2. Install the latest version of Python i.e 3.x from the following command:
+```
+# apk add --update python3
+(1/9) Installing libbz2 (1.0.8-r4)
+(2/9) Installing libexpat (2.5.0-r0)
+(3/9) Installing gdbm (1.23-r0)
+(4/9) Installing libgcc (12.2.1_git20220924-r4)
+(5/9) Installing libstdc++ (12.2.1_git20220924-r4)
+(6/9) Installing mpdecimal (2.5.1-r1)
+(7/9) Installing readline (8.2.0-r0)
+(8/9) Installing sqlite-libs (3.40.1-r0)
+(9/9) Installing python3 (3.10.10-r0)
+Executing busybox-1.35.0-r29.trigger
+OK: 117 MiB in 78 packages
+```
+
+3. Verify the installed Python version
+```
+server1:~$ python3 -V
+Python 3.10.10
+```
+
+
+## Install Docker on Alpine
+
+1. Open the APK repository configuration file:
+```
+$ su
+# vi /etc/apk/repositories
+```
+
+2. Add the following line:
+```
+http://dl-cdn.alpinelinux.org/alpine/latest-stable/community
+```
+
+3. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
+
+4. To start the Docker daemon at boot, run `rc-update add docker boot`.
+
+5. To start the Docker daemon manually, run `service docker start`.
+
+6. Execute `service docker status` to ensure the status is running.
+
+7. Add 'docker-compose' in the 'Community' repository:
+```
+apk add docker-compose
+```
+
+8. Check docker-compose version:
+```
+# docker-compose version
+docker-compose version 1.29.2, build unknown
+docker-py version: 5.0.3
+CPython version: 3.10.9
+OpenSSL version: OpenSSL 3.0.7 1 Nov 2022
+```
+## Verify your installation
+
+1. Run linux-dash docker container to verify
+
+```
+# docker run -d --net=host --name busydash husseingalal/busydash
+Unable to find image 'husseingalal/busydash:latest' locally
+latest: Pulling from husseingalal/busydash
+Image docker.io/husseingalal/busydash:latest uses outdated schema1 manifest format. Please upgrade to a schema2 image for better future compatibility. More information at https://docs.docker.com/registry/spec/deprecated-schema-v1/
+a3ed95caeb02: Pull complete 
+77c6c00e8b61: Pull complete 
+61b90c8094ba: Pull complete 
+96b542aa9fae: Pull complete 
+91e17655d143: Pull complete 
+bdd6cb71a978: Pull complete 
+03f992b49be8: Pull complete 
+64e8468540cc: Pull complete 
+14be491579b8: Pull complete 
+30f74aaace40: Pull complete 
+540b8cc897d9: Pull complete 
+9f8716834f9f: Pull complete 
+Digest: sha256:84aa3d2cd142e9954abe3a76af1c552d32c7c68ca415a5aa4ea522af3a38118c
+Status: Downloaded newer image for husseingalal/busydash:latest
+70a785e250ad80563ecc652e94090758d0f008aa6a65f7f7cbf5ebf74ebe7d50
+```
+2. Verify linux-dash by: `http://<IP_of_machine>`
 
 
 
