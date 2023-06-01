@@ -1,0 +1,42 @@
+
+
+## Mount CIFS share permanently on Ubuntu
+
+1. Install CIFS Utilities
+```
+apt-get install cifs-utils
+```
+
+2. Create directory
+```
+$ sudo mkdir /mnt/app
+```
+
+3. Create SMB Credential file: `/.smbcredentials`
+```
+username=administrator
+password=password
+```
+
+4. Run command to get your gid and uid. 
+```
+id <username>
+```
+
+5. Edit the fstab
+```
+$ sudo nano /etc/fstab
+```
+
+6. Add below line to the end
+```
+//<IP Address of VM host>/Shared_Folder /mnt/cifs cifs credentials=/root/.smbcredentials,iocharset=utf8,gid=0,uid=0,file_mode=0777,dir_mode=0777 0 0
+```
+
+7. Mount the shared folder
+```
+$sudo mount -a 
+```
+
+
+
