@@ -181,18 +181,23 @@ Status: Downloaded newer image for husseingalal/busydash:latest
 
 ## Persistent Automount CIFS/SMB on Alpine Linux
 
-1. Add a line into `/etc/fstab`
+1. Install CIFS utilities from the following command:
+```
+# apk add --update cifs-utils
+```
+
+2. Add a line into `/etc/fstab`
 ```
 //1.2.3.4/mydrive /mydrive   cifs uid=1000,gid=1000,credentials=/root/.smb-credentials,iocharset=utf8,noperm 0 0
 ```
 
-2. Create a credential file at `/root/.smb-credentials`
+3. Create a credential file at `/root/.smb-credentials`
 ```
 user=myuser
 password=raatahteiC1veiza8ahno8lu5quook
 ```
 
-3. Enable automount on boot
+4. Enable automount on boot
 ```
 rc-update add netmount boot
 ```
