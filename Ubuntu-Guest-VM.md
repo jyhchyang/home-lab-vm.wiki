@@ -1,4 +1,4 @@
-## To create a ubuntu VM
+## To create a Ubuntu Hyper-V VM
 
 1. Select Quick Create from Actions Menu
 
@@ -18,6 +18,25 @@
 * Select all Integration Services
 
 7. Choose **Connect** to launch the VM
+
+8. Update the software using **Software Updater**
+
+## Update and Upgrade software
+
+1. Fetch update software list: $`sudo apt-get update`
+ 
+2. Update Ubuntu software: $`sudo apt-get upgrade`
+
+3. Reboot the Ubuntu box: $`sudo reboot`
+
+## Install software
+
+1. Python 38: $`sudo snap install python38`
+
+2. Ansible:
+
+3. 
+
 
 
 
