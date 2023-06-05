@@ -33,9 +33,7 @@
 
 1. Python 38: $`sudo snap install python38`
 
-2. Ansible:
-
-3. 
+2.  
 
 
 
@@ -44,7 +42,7 @@
 
 1. Install CIFS Utilities
 ```
-apt-get install cifs-utils
+$ apt-get install cifs-utils
 ```
 
 2. Create directory
@@ -60,7 +58,7 @@ password=password
 
 4. Run command to get your gid and uid. 
 ```
-id <username>
+$ id <username>
 ```
 
 5. Edit the fstab
@@ -75,7 +73,7 @@ $ sudo nano /etc/fstab
 
 7. Mount the shared folder
 ```
-$sudo mount -a 
+$ sudo mount -a 
 ```
 
 
