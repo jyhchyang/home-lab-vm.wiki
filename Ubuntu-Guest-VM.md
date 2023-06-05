@@ -29,11 +29,19 @@
 
 3. Reboot the Ubuntu box: $`sudo reboot`
 
+## Install SSH for remote login
+
+1. Install openssh: $`sudo apt-get install openssh-server -y`
+
+2. Enable ssh service: $`sudo systemctl enable ssh --now`
+ 
+
 ## Install software
 
-1. Python 38: $`sudo snap install python38`
+1. Openssh: $`sudo 
+2. Python 38: $`sudo snap install python38`
 
-2. Git: $`sudo apt install git`
+3. Git: $`sudo apt install git`
 
 
 
