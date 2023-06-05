@@ -33,7 +33,8 @@
 
 1. Python 38: $`sudo snap install python38`
 
-2.  
+2. Git: $`sudo apt install git`
+
 
 
 
