@@ -1,3 +1,19 @@
+## To create a ubuntu VM
+
+1. Select Quick Create from Actions Menu
+
+2. Select **Ubuntu 22.04 LTS**
+
+3. Click on **More Options**
+
+4. Select **LAN Virtual Switch** for Network
+
+5. Choose **Create Virtual Machine** to start the installation process
+
+6. Once the installation complete, click on **Settings** to edit the VM 
+
+7. Choose **Connect** to launch the VM
+
 
 
 ## Mount CIFS share permanently on Ubuntu
