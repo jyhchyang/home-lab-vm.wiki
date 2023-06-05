@@ -10,7 +10,12 @@
 
 5. Choose **Create Virtual Machine** to start the installation process
 
-6. Once the installation complete, click on **Settings** to edit the VM 
+6. Once the installation complete, click on **Edit settings** to edit the VM 
+
+* Memory: 4096 MB
+* Enable Dynamic Memory: 512 MB (min) to 8,192 MB (max)
+* No. of virtual processor: 4
+* Select all Integration Services
 
 7. Choose **Connect** to launch the VM
 
