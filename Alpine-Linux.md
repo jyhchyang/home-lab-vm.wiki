@@ -117,7 +117,7 @@ OK: 117 MiB in 78 packages
 3. Verify the installed Python version
 ```
 server1:~$ python3 -V
-Python 3.10.10
+Python 3.11.4
 ```
 
 
@@ -129,16 +129,47 @@ $ su
 # vi /etc/apk/repositories
 ```
 
-2. Add the following line:
+2. Uncomment the following line:
 ```
-http://dl-cdn.alpinelinux.org/alpine/latest-stable/community
+http://download.nus.edu.sg/mirror/alpine/v3.18/community
 ```
 
-3. To install Docker on Alpine Linux, run `apk add --update docker openrc`.
+3. To install Docker on Alpine Linux, run `apk add --update docker`.
 
-4. To start the Docker daemon at boot, run `rc-update add docker boot`.
+```
+apk add --update docker
+fetch http://download.nus.edu.sg/mirror/alpine/v3.18/main/x86_64/APKINDEX.tar.gz
+fetch http://download.nus.edu.sg/mirror/alpine/v3.18/community/x86_64/APKINDEX.tar.gz
+(1/17) Installing ca-certificates (20230506-r0)
+(2/17) Installing libseccomp (2.5.4-r2)
+(3/17) Installing runc (1.1.7-r1)
+(4/17) Installing containerd (1.7.2-r0)
+(5/17) Installing containerd-openrc (1.7.2-r0)
+(6/17) Installing libmnl (1.0.5-r1)
+(7/17) Installing libnftnl (1.2.5-r1)
+(8/17) Installing iptables (1.8.9-r2)
+(9/17) Installing iptables-openrc (1.8.9-r2)
+(10/17) Installing ip6tables (1.8.9-r2)
+(11/17) Installing ip6tables-openrc (1.8.9-r2)
+(12/17) Installing tini-static (0.19.0-r1)
+(13/17) Installing docker-engine (23.0.6-r2)
+(14/17) Installing docker-openrc (23.0.6-r2)
+(15/17) Installing docker-cli (23.0.6-r2)
+(16/17) Installing docker-cli-buildx (0.10.4-r5)
+(17/17) Installing docker (23.0.6-r2)
+Executing docker-23.0.6-r2.pre-install
+Executing busybox-1.36.1-r0.trigger
+Executing ca-certificates-20230506-r0.trigger
+OK: 373 MiB in 100 packages
+```
 
-5. To start the Docker daemon manually, run `service docker start`.
+4. To start the Docker daemon at boot, run `rc-update add docker`.
+```
+# rc-update add docker
+ * service docker added to runlevel default
+````
+
+5. To start the Docker daemon manually, run `rc-service docker start`.
 
 6. Execute `service docker status` to ensure the status is running.
 
