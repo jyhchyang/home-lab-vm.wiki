@@ -71,6 +71,9 @@ WARNING: Erase the above disk(s) and continue? [y/N] y
 localhost:~# poweroff
 ```
 
+5. Unmount the DVD Drive by go to settings of the VM:
+SCSI Controller -> DVD Drive -> Media -> None -> Apply
+
 ## Install Python on Alpine
 
 We will need python to support Ansible 
