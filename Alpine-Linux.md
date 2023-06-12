@@ -74,6 +74,16 @@ localhost:~# poweroff
 5. Unmount the DVD Drive by go to settings of the VM:
 SCSI Controller -> DVD Drive -> Media -> None -> Apply
 
+## Install sudo on Alpine
+Sudo is not installed by default. 
+
+1. Install sudo: `apk add sudo`
+
+2. Only people in the group wheel are allowed to perform any command, as any user, and any group.
+```
+adduser <userid> wheel
+```
+
 ## Install Python on Alpine
 
 We will need python to support Ansible 
