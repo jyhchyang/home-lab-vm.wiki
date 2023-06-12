@@ -165,8 +165,8 @@ OK: 373 MiB in 100 packages
 
 4. To start the Docker daemon at boot, run `rc-update add docker`.
 ```
-# rc-update add docker
- * service docker added to runlevel default
+# rc-update add docker boot
+ * service docker added to runlevel boot
 ````
 
 5. To start the Docker daemon manually, run `rc-service docker start`.
