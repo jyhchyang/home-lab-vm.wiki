@@ -81,8 +81,9 @@ Sudo is not installed by default.
 
 2. Only people in the group wheel are allowed to perform any command, as any user, and any group.
 ```
-adduser <userid> wheel
+echo '%wheel ALL=(ALL) ALL' > /etc/sudoers.d/wheel
 ```
+3. Add user into wheel group: `adduser <userid> wheel`
 
 ## Install Python on Alpine
 
